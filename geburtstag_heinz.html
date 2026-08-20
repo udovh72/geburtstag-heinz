@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>75. Geburtstag Heinz</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(-45deg,#FFD166,#EF476F,#118AB2,#06D6A0);
+    background-size:400% 400%;
+    animation:bg 15s ease infinite;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:950px;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,.2);
+}
+
+.gold{
+    font-size:70px;
+    font-weight:bold;
+    color:gold;
+}
+
+.photo{
+    width:320px;
+    max-width:90%;
+    border:8px solid gold;
+    border-radius:20px;
+}
+
+.museum, .borussia{
+    width:100%;
+    border-radius:15px;
+    margin-top:10px;
+}
+
+.blur1{filter:blur(4px);}
+.blur2{filter:blur(2px);}
+.blur3{filter:blur(1px);}
+.blur4{filter:blur(0.5px);}
+
+button{
+    background:#EF476F;
+    color:white;
+    border:none;
+    padding:15px 35px;
+    border-radius:12px;
+    font-size:22px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#d6336c;
+}
+
+h1{
+    color:#d6336c;
+}
+
+p{
+    font-size:21px;
+    line-height:1.5;
+}
+
+.confetti{
+    position:fixed;
+    top:-15px;
+    width:10px;
+    height:10px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div id="content"></div>
+    <button id="nextBtn" onclick="nextPage()">Weiter ➜</button>
+</div>
+
+<script>
+const pages = [
+    `
+    <div class="gold">75</div>
+    <h1>🎂 Herzlichen Glückwunsch!</h1>
+    <img src="papa.jpg" class="photo" alt="Heinz">
+    <p><b>Lieber Heinz,</b></p>
+    <p>75 Jahre voller Geschichten, Erinnerungen und schöner Momente.</p>
+    <p>Heute wartet eine ganz besondere Überraschung auf dich.</p>
+    <p>Bist du bereit für eine kleine Reise?</p>
+    `,
+    `
+    <div style="background:#0d5c2b;color:white;padding:25px;border-radius:20px;">
+    <h1 style="color:white;">Erste Erinnerung</h1>
+    <img src="bild7.jpg" class="borussia" alt="Erinnerung 1">
+    <p>Viele deiner schönsten Fußballerinnerungen sind schwarz-weiß.</p>
+    <p>Kommt dir dieses Bild bekannt vor?</p>
+    </div>
+    `,
+    `
+    <div style="background:#0d5c2b;color:white;padding:25px;border-radius:20px;">
+    <h1 style="color:white;">Zweite Erinnerung</h1>
+    <img src="bild8.jpg" class="borussia" alt="Erinnerung 2">
+    <p>Große Spiele.</p>
+    <p>Große Spieler.</p>
+    <p>Große Geschichten.</p>
+    <p>Vielleicht führt unsere Reise genau dorthin?</p>
+    </div>
+    `,
+    `
+    <div style="background:#0d5c2b;color:white;padding:25px;border-radius:20px;">
+    <h1 style="color:white;">Dritte Erinnerung</h1>
+    <img src="bild9.jpg" class="borussia" alt="Erinnerung 3">
+    <p>Bökelberg?</p>
+    <p>Borussia-Park?</p>
+    <p>Ein besonderes Fußball-Erlebnis?</p>
+    </div>
+    `,
+    `
+    <div style="background:#0d5c2b;color:white;padding:25px;border-radius:20px;">
+    <h1 style="color:white;">Letzter Hinweis</h1>
+    <div style="font-size:90px;">😉</div>
+    <p>Wenn du jetzt an Borussia denkst, dann bist du auf einer interessanten Spur.</p>
+    <p>Aber unser Geschenk führt nicht ins Stadion.</p>
+    <p>Es geht um Erinnerungen, Geschichte und einen besonderen gemeinsamen Tag.</p>
+    </div>
+    `,
+    `
+    <h1>🕰️ Erster Blick in eine andere Zeit</h1>
+    <img src="bild5.jpg" class="museum blur1" alt="Museum Bild">
+    <p>Als Nachrichten noch am Kiosk gekauft wurden.</p>
+    <p>Wohin führt uns diese Reise?</p>
+    `,
+    `
+    <h1>🚗 Die Spur wird deutlicher</h1>
+    <img src="Bild1.jpg" class="museum blur2" alt="Bild 1">
+    <p>Alte Gaststätten.</p>
+    <p>Alte Geschichten.</p>
+    <p>Kommt dir etwas bekannt vor?</p>
+    `,
+    `
+    <h1>🏡 Erinnerungen werden wach</h1>
+    <img src="bild3.jpg" class="museum blur3" alt="Bild 3">
+    <p>Geschichten, auch ohne ein einziges Wort.</p>
+    <p>Vielleicht erinnert dich dieses Bild an frühere Zeiten.</p>
+    `,
+    `
+    <h1>🚘 Fast am Ziel</h1>
+    <img src="bild4.jpg" class="museum blur4" alt="Bild 4">
+    <p>Fast so, als könnte man die alten Wege schon riechen.</p>
+    <p>Jetzt wird es langsam klarer ...</p>
+    `,
+    `
+    <h1>📚 Letzter Hinweis</h1>
+    <img src="bild2.jpg" class="museum" alt="Bild 2">
+    <p>Durch vergangene Zeiten spazieren.</p>
+    <p>Durch Häuser.</p>
+    <p>Durch Erinnerungen.</p>
+    <p>Na Heinz ... hast du jetzt eine Idee?</p>
+    `,
+    `
+    <div style="font-size:120px;">🎁</div>
+    <h1>Überraschung!</h1>
+    <h2>Familienausflug ins Freilichtmuseum Kommern</h2>
+    <p>Zu deinem 75. Geburtstag schenken wir dir einen gemeinsamen Tag mit Kindern, Enkeln und der ganzen Familie.</p>
+    <p>Gemeinsam Zeit verbringen, Erinnerungen schaffen und einen wunderschönen Tag erleben.</p>
+    <h2>❤️ Deine Familie ❤️</h2>
+    `
+];
+
+let currentPage = 0;
+
+function showPage(){
+    document.getElementById("content").innerHTML = pages[currentPage];
+    if(currentPage === pages.length - 1){
+        document.getElementById("nextBtn").style.display = "none";
+        confetti();
+    }
+}
+
+function nextPage(){
+    if(currentPage < pages.length - 1){
+        currentPage++;
+        showPage();
+    }
+}
+
+function confetti(){
+    for(let i=0; i<150; i++){
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.backgroundColor = ["red", "blue", "green", "yellow", "orange", "purple"][Math.floor(Math.random() * 6)];
+        c.style.animationDuration = (Math.random() * 4 + 3) + "s";
+        document.body.appendChild(c);
+    }
+}
+
+showPage();
+</script>
+
+</body>
+</html>
